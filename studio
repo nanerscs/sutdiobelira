@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agendamento - Studio Belira</title>
+    <style>
+        :root {
+            --bronze: #cd7f32;
+            --gold: #d4af37;
+            --dark: #1a1a1a;
+        }
+        body { font-family: sans-serif; background-color: var(--dark); color: white; margin: 0; padding: 20px; }
+        .container { max-width: 400px; margin: auto; background: #222; padding: 20px; border-radius: 15px; border: 1px solid var(--gold); }
+        h1 { text-align: center; color: var(--gold); font-size: 24px; }
+        label { display: block; margin-top: 15px; color: #ccc; font-size: 14px; }
+        input, select, button { width: 100%; padding: 12px; margin-top: 5px; border-radius: 8px; border: none; box-sizing: border-box; }
+        input, select { background: #333; color: white; border: 1px solid #444; }
+        .btn-enviar { background: linear-gradient(to right, var(--bronze), var(--gold)); color: black; font-weight: bold; margin-top: 25px; cursor: pointer; text-transform: uppercase; }
+        .instrucoes-pix { background: #333; padding: 10px; border-radius: 8px; margin-top: 20px; border-left: 4px solid var(--gold); }
+        .madrugada-aviso { font-size: 12px; color: var(--gold); margin-top: 5px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Studio Belira ☀️</h1>
+    <p style="text-align: center; font-size: 14px;">Bronzeamento Profissional</p>
+
+    <form action="https://formspree.io/f/SEU_ID_AQUI" method="POST" enctype="multipart/form-data">
+        
+        <label>Nome Completo</label>
+        <input type="text" name="nome" placeholder="Ex: Maria Silva" required>
+
+        <label>WhatsApp</label>
+        <input type="tel" name="whatsapp" placeholder="(00) 00000-0000" required>
+
+        <label>Data Desejada</label>
+        <input type="date" name="data" required>
+
+        <label>Horário</label>
+        <select name="horario" required>
+            <option value="">Selecione um horário...</option>
+            <optgroup label="Manhã/Tarde">
+                <option value="08:00">08:00</option>
+                <option value="10:00">10:00</option>
+                <option value="14:00">14:00</option>
+            </optgroup>
+            <optgroup label="Madrugada (Horários Especiais)">
+                <option value="02:00">02:00 (Madrugada)</option>
+                <option value="04:00">04:00 (Madrugada)</option>
+            </optgroup>
+        </select>
+        <p class="madrugada-aviso">* Verifique a disponibilidade de datas para madrugada via WhatsApp.</p>
+
+        <div class="instrucoes-pix">
+            <strong>Reserva via PIX (Sinal)</strong><br>
+            Chave: 11999999999 (Celular)<br>
+            Valor: R$ 30,00
+        </div>
+
+        <label>Anexe o Comprovante do PIX</label>
+        <input type="file" name="comprovante" accept="image/*" required>
+
+        <button type="submit" class="btn-enviar">Confirmar Agendamento</button>
+    </form>
+</div>
+
+</body>
+</html>
